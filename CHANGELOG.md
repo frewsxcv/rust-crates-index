@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+New `gix` version and "Fix sparse cache lookup for custom registries", so it now also checks the modern
+location before the legacy one.
+
+### Commit Statistics
+
+<csr-read-only-do-not-edit/>
+
+- 3 commits contributed to the release over the course of 7 calendar days.
+- 8 days passed between releases.
+- 0 commits were understood as [conventional](https://www.conventionalcommits.org).
+- 0 issues like '(#ID)' were seen in commit messages
+
+### Commit Details
+
+<csr-read-only-do-not-edit/>
+
+<details><summary>view details</summary>
+
+- **Uncategorized**
+  - Merge pull request #204 from frewsxcv/custom-registries ([`46c6a3a`](https://github.com/frewsxcv/rust-crates-index/commit/46c6a3aa0782e6a3bedf186813ddcfd0f3ac5ee4))
+  - Fix sparse cache lookup for custom registries ([`bca010d`](https://github.com/frewsxcv/rust-crates-index/commit/bca010d5ec35910ef7abfcb81b1856c9ff010e3f))
+  - Merge pull request #203 from frewsxcv/gix-update ([`98fc4ec`](https://github.com/frewsxcv/rust-crates-index/commit/98fc4ecbbe2b68232cb2f1e0e5e941b37dff1ece))
+
+</details>
+
 ## 4.0.1 (2026-11-24)
 
 ### Chore
@@ -26,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <csr-read-only-do-not-edit/>
 
-- 1 commit contributed to the release.
+- 2 commits contributed to the release.
 - 27 days passed between releases.
 - 1 commit was understood as [conventional](https://www.conventionalcommits.org).
 - 0 issues like '(#ID)' were seen in commit messages
@@ -38,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <details><summary>view details</summary>
 
 - **Uncategorized**
+  - Release crates-index v4.0.1 ([`a37a7cc`](https://github.com/frewsxcv/rust-crates-index/commit/a37a7cce96090c03d70335390cb7b7ad052e5306))
   - Upgrade gix to 0.91.0 ([`f7dd17a`](https://github.com/frewsxcv/rust-crates-index/commit/f7dd17a7473303eb41e23027f000eee6e8a4df2c))
 
 </details>
