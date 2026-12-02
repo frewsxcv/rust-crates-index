@@ -15,6 +15,31 @@ fn crate_from_cache() {
     assert_eq!(crate_.highest_version().version(), "1.1.0");
 }
 
+#[test]
+fn crate_from_current_cargo_custom_registry_cache() {
+    use std::{fs, path::Path};
+
+    let cargo_home = tempfile::tempdir().unwrap();
+    let url = "sparse+http://127.0.0.1:8000/api/v1/crates/";
+    // Cargo 1.100 used this directory for the local Kellnr registry.
+    let cache = cargo_home.path().join("registry/index/127.0.0.1-d04ee4de53d29e97");
+    let entry = cache.join(".cache/au/to/autocfg");
+    fs::create_dir_all(entry.parent().unwrap()).unwrap();
+    fs::copy(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/fixtures/sparse_registry_cache/cargo_home/registry/index/index.crates.io-6f17d22bba15001f/.cache/au/to/autocfg"),
+        entry,
+    )
+    .unwrap();
+
+    let index = crates_index::SparseIndex::with_path(cargo_home.path(), url).unwrap();
+    assert_eq!(index.url(), "http://127.0.0.1:8000/api/v1/crates/");
+    assert_eq!(
+        index.crate_from_cache("autocfg").unwrap().highest_version().version(),
+        "1.1.0"
+    );
+}
+
 #[cfg(all(test, feature = "sparse"))]
 mod with_sparse_http_feature {
     use crates_index::SparseIndex;
