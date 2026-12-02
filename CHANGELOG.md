@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 4.0.2 (2026-12-02)
 
 New `gix` version and "Fix sparse cache lookup for custom registries", so it now also checks the modern
 location before the legacy one.
@@ -14,7 +14,7 @@ location before the legacy one.
 
 <csr-read-only-do-not-edit/>
 
-- 3 commits contributed to the release over the course of 7 calendar days.
+- 4 commits contributed to the release over the course of 7 calendar days.
 - 8 days passed between releases.
 - 0 commits were understood as [conventional](https://www.conventionalcommits.org).
 - 0 issues like '(#ID)' were seen in commit messages
@@ -26,6 +26,7 @@ location before the legacy one.
 <details><summary>view details</summary>
 
 - **Uncategorized**
+  - Update changelog prior to release ([`f9b36bb`](https://github.com/frewsxcv/rust-crates-index/commit/f9b36bb8e4fbfc4de3cbf1dc962c6277f757fca2))
   - Merge pull request #204 from frewsxcv/custom-registries ([`46c6a3a`](https://github.com/frewsxcv/rust-crates-index/commit/46c6a3aa0782e6a3bedf186813ddcfd0f3ac5ee4))
   - Fix sparse cache lookup for custom registries ([`bca010d`](https://github.com/frewsxcv/rust-crates-index/commit/bca010d5ec35910ef7abfcb81b1856c9ff010e3f))
   - Merge pull request #203 from frewsxcv/gix-update ([`98fc4ec`](https://github.com/frewsxcv/rust-crates-index/commit/98fc4ecbbe2b68232cb2f1e0e5e941b37dff1ece))
