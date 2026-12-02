@@ -14,10 +14,11 @@ impl SparseIndex {
     /// the same location on disk that Cargo uses for that registry index's
     /// metadata and cache.
     ///
-    /// Note this function takes the `CARGO_HOME` environment variable into account
+    /// This uses [`Self::with_path`] with Cargo's home directory, taking
+    /// the `CARGO_HOME` environment variable into account.
     #[inline]
     pub fn from_url(url: &str) -> Result<Self, Error> {
-        Self::from_url_with_hash_kind(url, &DEFAULT_HASHER_KIND)
+        Self::with_path(home::cargo_home()?, url)
     }
 
     /// Like [`Self::from_url`] but accepts an explicit [`HashKind`] for determining the crates index path.
@@ -38,10 +39,21 @@ impl SparseIndex {
     }
 
     /// Creates a view over the sparse HTTP index from the provided URL, rooted
-    /// at the specified location
+    /// at the specified location.
+    ///
+    /// Prefers the cache directory used by Cargo 1.85 and newer when it exists.
+    /// Otherwise, this uses the legacy location. Use [`Self::with_path_and_hash_kind`]
+    /// to select a cache location explicitly before the directory exists.
     #[inline]
     pub fn with_path(cargo_home: impl AsRef<Path>, url: impl AsRef<str>) -> Result<Self, Error> {
-        Self::with_path_and_hash_kind(cargo_home, url, &DEFAULT_HASHER_KIND)
+        let cargo_home = cargo_home.as_ref();
+        let url = url.as_ref();
+        let current = Self::with_path_and_hash_kind(cargo_home, url, &HashKind::Stable)?;
+        if current.path.is_dir() {
+            Ok(current)
+        } else {
+            Self::with_path_and_hash_kind(cargo_home, url, &DEFAULT_HASHER_KIND)
+        }
     }
 
     /// Like [`Self::with_path`] but accepts an explicit [`HashKind`] for determining the crates index path.
